@@ -65,7 +65,7 @@ async def lifespan(_: FastAPI):
     log_event("startup", environment=settings.environment,
               redis_ok=redis_healthy(), rate_limit_per_minute=settings.rate_limit_per_minute)
     yield
-    log_event("shutdown", reason="SIGTERM / lifespan shutdown — in-flight requests drained")
+    log_event("graceful_shutdown", reason="SIGTERM received: stopped accepting new requests, in-flight requests drained, closing Redis")
     try:
         r.close()
     except Exception:
